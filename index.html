@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071b15">
+  <meta name="description" content="کافه شیشه‌ای RST؛ تجربه‌ای دلنشین از غذا، قهوه و لحظه‌های خوب.">
+  <title>کافه شیشه‌ای RST | طعم لحظه‌های خوب</title>
+  <style>
+    :root{
+      --bg:#071b15;--bg2:#0b261e;--panel:#102d23;--panel2:#15382b;
+      --green:#1aa58c;--mint:#78d4b5;--gold:#d99a3b;--gold2:#f0bd68;
+      --text:#f5f4ed;--muted:#b8c7bd;--line:rgba(183,220,199,.16);
+      --shadow:0 24px 70px rgba(0,0,0,.28);--radius:26px
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{margin:0;background:radial-gradient(ellipse at 85% 5%,rgba(26,165,140,.13),transparent 34%),radial-gradient(ellipse at 5% 55%,rgba(217,154,59,.07),transparent 32%),var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.9}
+    a{color:inherit;text-decoration:none}
+    button,input{font:inherit}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(5,23,17,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:13px;font-weight:900;font-size:20px}
+    .brand-mark{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#1a8d78,#0b4a3c);color:#d9f5e8;box-shadow:0 8px 24px #0005;font-size:25px}
+    .brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;line-height:1.4}
+    .navlinks{display:flex;gap:27px;color:#d4e0d8;font-size:14px}
+    .navlinks a:hover{color:var(--gold2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:999px;border:1px solid transparent;font-weight:800;transition:.25s;cursor:pointer}
+    .btn:hover{transform:translateY(-3px);filter:brightness(1.08)}
+    .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#21180c;box-shadow:0 10px 25px #d99a3b33}
+    .btn-outline{border-color:var(--line);background:#ffffff08;color:var(--text)}
+    .hero{padding:76px 0 68px;min-height:620px;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:48px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid #5ab99a44;border-radius:999px;color:var(--mint);background:#0d3025;font-size:13px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+    h1{font-size:clamp(42px,6vw,76px);line-height:1.25;margin:22px 0 18px;letter-spacing:-2px}
+    h1 span{color:var(--gold)}
+    .hero p{font-size:18px;color:var(--muted);max-width:600px;line-height:2.1}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+    .hero-art{min-height:440px;position:relative;display:grid;place-items:center}
+    .orb{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#267c62,#0c3327 65%,#061710);box-shadow:0 0 100px #1aa58c25,inset 0 0 40px #ffffff0c}
+    .glass-card{position:relative;width:min(390px,100%);min-height:390px;border:1px solid #b8e4ca35;border-radius:38px;background:linear-gradient(145deg,#ffffff18,#ffffff04);backdrop-filter:blur(14px);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+    .glass-card:before,.glass-card:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;width:280px;height:280px}
+    .glass-card:after{width:340px;height:340px}
+    .cup{position:relative;z-index:1;width:170px;height:145px;border-radius:12px 12px 48px 48px;background:linear-gradient(100deg,#e7d7b8,#fff0d2 45%,#b7a17e);box-shadow:inset -15px 0 22px #755d3e35,0 28px 35px #0006;display:grid;place-items:center;color:#164332;font-size:43px}
+    .cup:after{content:"";position:absolute;width:55px;height:62px;border:13px solid #d6c29f;border-right:0;border-radius:35px 0 0 35px;right:-42px;top:28px}
+    .saucer{position:relative;z-index:0;margin-top:-8px;width:235px;height:23px;border-radius:50%;background:linear-gradient(#f5e7cb,#a9916b);box-shadow:0 15px 20px #0006}
+    .steam{position:absolute;top:77px;color:#f5e7cb88;font-size:35px;letter-spacing:14px;transform:rotate(-8deg)}
+    .art-caption{position:relative;z-index:2;margin-top:27px;text-align:center}
+    .art-caption strong{display:block;color:var(--gold2);font-size:18px}
+    .art-caption small{color:var(--muted)}
+    .float-tag{position:absolute;z-index:3;padding:11px 16px;border:1px solid var(--line);border-radius:16px;background:#102b22dd;backdrop-filter:blur(10px);box-shadow:var(--shadow);font-size:13px}
+    .tag-one{top:55px;right:0}.tag-two{bottom:55px;left:0}
+    .section{padding:75px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    .section-kicker{color:var(--mint);font-size:13px;font-weight:800}
+    h2{font-size:clamp(28px,4vw,43px);margin:8px 0 10px;line-height:1.5}
+    .section-head p{color:var(--muted);margin:0}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature,.menu-card,.contact-card{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,#ffffff09,#ffffff03);box-shadow:0 12px 35px #0002}
+    .feature{padding:26px}
+    .feature-icon{width:48px;height:48px;border-radius:16px;background:#1aa58c20;display:grid;place-items:center;font-size:23px;margin-bottom:15px}
+    .feature h3{margin:0 0 7px;color:var(--gold2);font-size:18px}
+    .feature p{margin:0;color:var(--muted);font-size:14px}
+    .menu-section{background:linear-gradient(180deg,transparent,#0b241b 20%,#0b241b 80%,transparent)}
+    .menu-tools{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+    .tabs{display:flex;gap:9px;flex-wrap:wrap}
+    .tab{border:1px solid var(--line);background:#ffffff08;color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;font-size:13px;transition:.2s}
+    .tab.active,.tab:hover{background:var(--green);color:#041a13;border-color:var(--green);font-weight:900}
+    .search{min-width:min(280px,100%);border:1px solid var(--line);border-radius:999px;background:#ffffff08;color:var(--text);padding:11px 17px;outline:none}
+    .search:focus{border-color:var(--mint)}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .menu-card{padding:22px;transition:.25s}
+    .menu-card:hover{transform:translateY(-4px);border-color:#65c5a477}
+    .menu-card h3{margin:0 0 13px;color:var(--gold2);font-size:19px;display:flex;align-items:center;gap:10px}
+    .menu-card h3 span{font-size:22px}
+    .menu-card ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+    .menu-card li{color:#d4dfd7;font-size:14px;position:relative;padding-right:14px}
+    .menu-card li:before{content:"";position:absolute;right:0;top:13px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+    .empty{display:none;text-align:center;color:var(--muted);padding:30px}
+    .about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+    .about-visual{min-height:310px;border:1px solid var(--line);border-radius:32px;background:radial-gradient(circle at 50% 45%,#24684f,#0b2c21 65%);display:grid;place-items:center;overflow:hidden;position:relative}
+    .about-visual:before,.about-visual:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff24;border-radius:50%}
+    .about-visual:after{width:330px;height:330px}
+    .about-symbol{font-size:100px;filter:drop-shadow(0 15px 20px #0008);z-index:1}
+    .about-copy p{color:var(--muted);line-height:2.2}
+    .about-copy h2{text-align:right}
+    .contact{padding-bottom:90px}
+    .contact-card{padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px;background:linear-gradient(120deg,#124333,#0d2a20)}
+    .contact-card p{color:var(--muted);margin:5px 0 0}
+    .contact-actions{display:flex;gap:11px;flex-wrap:wrap}
+    footer{border-top:1px solid var(--line);padding:23px 0;color:#91a69a;font-size:13px}
+    .footer-inner{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    .mobile-menu{display:none}
+    @media(max-width:850px){
+      .navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:55px;text-align:center}.hero p{margin-inline:auto}.hero-actions{justify-content:center}.hero-art{min-height:400px}
+      .features{grid-template-columns:1fr 1fr}.menu-grid{grid-template-columns:1fr 1fr}.about-wrap{grid-template-columns:1fr}.about-visual{order:2}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 28px,1160px)}.nav{min-height:72px}.brand{font-size:17px}.brand-mark{width:42px;height:42px}.nav>.btn{padding:9px 13px;font-size:13px}
+      .hero{padding:48px 0 35px;gap:15px;min-height:auto}h1{letter-spacing:-1px}.hero p{font-size:15px}.hero-art{min-height:350px}.glass-card{min-height:330px;width:290px}.orb{width:270px;height:270px}.cup{transform:scale(.85)}.tag-one{right:-2px;top:18px}.tag-two{left:-2px;bottom:20px}
+      .section{padding:55px 0}.features,.menu-grid{grid-template-columns:1fr}.feature{padding:21px}.menu-card ul{grid-template-columns:1fr 1fr}.menu-tools{align-items:stretch}.search{width:100%}
+      .contact-card{padding:25px;align-items:flex-start;flex-direction:column}.contact-actions{width:100%}.contact-actions .btn{flex:1}
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="container nav">
+    <a class="brand" href="#home" aria-label="کافه شیشه‌ای RST">
+      <span class="brand-mark">☕</span>
+      <span>کافه شیشه‌ای RST<small>طعم لحظه‌های خوب</small></span>
+    </a>
+    <nav class="navlinks" aria-label="منوی اصلی">
+      <a href="#home">خانه</a><a href="#about">درباره ما</a><a href="#menu">منوی کافه</a><a href="#contact">تماس و آدرس</a>
+    </nav>
+    <a class="btn btn-gold" href="tel:+9801341569055">☎ تماس با ما</a>
+  </div>
+</header>
+
+<main>
+  <section class="container hero" id="home">
+    <div>
+      <span class="eyebrow"><i class="dot"></i> کافه، رستوران و فضای دنج</span>
+      <h1>کافه شیشه‌ای <span>RST</span></h1>
+      <p>جایی برای مکث، نوشیدن یک قهوه گرم و ساختن خاطره‌های خوب. از صبحانه‌های دلچسب تا نوشیدنی‌های خاص؛ اینجا هر لحظه می‌تواند خوش‌طعم‌تر باشد.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#menu">مشاهده منو <span>←</span></a>
+        <a class="btn btn-outline" href="https://maps.app.goo.gl/34jgDRuNJmGnRsoe6" target="_blank" rel="noopener">مسیریابی <span>⌖</span></a>
+      </div>
+    </div>
+    <div class="hero-art" aria-label="تصویر گرافیکی فنجان قهوه">
+      <div class="orb"></div>
+      <div class="float-tag tag-one">✦ لحظه‌های ناب، طعم ماندگار</div>
+      <div class="glass-card">
+        <div class="steam">〰 〰</div>
+        <div class="cup">RST</div><div class="saucer"></div>
+        <div class="art-caption"><strong>یک فنجان آرامش</strong><small>به کافه شیشه‌ای خوش آمدید</small></div>
+      </div>
+      <div class="float-tag tag-two">☕ قهوه • غذا • دورهمی</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><span class="section-kicker">تجربه RST</span><h2>برای لحظه‌هایی که ارزش مکث دارند</h2><p>یک فضای گرم و صمیمی برای قرارهای دوستانه، صبحانه و استراحتی خوش‌طعم.</p></div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">☕</div><h3>نوشیدنی‌های متنوع</h3><p>از قهوه‌های گرم و سرد تا شیک، آبمیوه و دمنوش.</p></article>
+        <article class="feature"><div class="feature-icon">🍕</div><h3>طعم‌های دوست‌داشتنی</h3><p>انتخابی متنوع از صبحانه، پیتزا، ساندویچ و پیش‌غذا.</p></article>
+        <article class="feature"><div class="feature-icon">🌿</div><h3>فضایی برای دورهمی</h3><p>جایی برای گپ‌وگفت، استراحت و ساختن خاطره‌های خوب.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section menu-section" id="menu">
+    <div class="container">
+      <div class="section-head"><span class="section-kicker">MENU / منوی RST</span><h2>چی میل دارید؟</h2><p>دسته‌بندی موردعلاقه‌تان را انتخاب کنید یا نام خوراکی را جست‌وجو کنید.</p></div>
+      <div class="menu-tools">
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-filter="all">همه منو</button>
+          <button class="tab" data-filter="صبحانه">صبحانه</button>
+          <button class="tab" data-filter="پیتزا">پیتزا</button>
+          <button class="tab" data-filter="ساندویچ">ساندویچ</button>
+          <button class="tab" data-filter="پیش‌غذا">پیش‌غذا</button>
+          <button class="tab" data-filter="نوشیدنی گرم">نوشیدنی گرم</button>
+          <button class="tab" data-filter="نوشیدنی سرد">نوشیدنی سرد</button>
+          <button class="tab" data-filter="شیک">شیک</button>
+          <button class="tab" data-filter="آبمیوه">آبمیوه</button>
+          <button class="tab" data-filter="دمنوش و چای">دمنوش و چای</button>
+          <button class="tab" data-filter="دسر">دسر</button>
+        </div>
+        <input class="search" id="search" type="search" placeholder="جست‌وجو در منو..." aria-label="جست‌وجو در منو">
+      </div>
+      <div class="menu-grid" id="menuGrid">
+        <article class="menu-card" data-category="صبحانه"><h3><span>🍳</span> صبحانه</h3><ul><li>املت</li><li>سوسیس تخم‌مرغ</li><li>نیمرو</li><li>کره و مربا</li><li>عسل، خامه، ارده، کنجد</li><li>پنیر، گردو، سبزی خوردن</li></ul></article>
+        <article class="menu-card" data-category="پیتزا"><h3><span>🍕</span> پیتزا</h3><ul><li>قارچ و گوشت</li><li>قارچ و مرغ</li><li>مخلوط</li><li>پپرونی</li><li>سیرو استیک</li><li>مارگاریتا</li></ul></article>
+        <article class="menu-card" data-category="ساندویچ"><h3><span>🥪</span> ساندویچ</h3><ul><li>هات‌داگ ویژه</li><li>هات‌داگ</li><li>همبرگر</li><li>همبرگر مخصوص</li><li>ژامبون تنوری</li></ul></article>
+        <article class="menu-card" data-category="پیش‌غذا"><h3><span>🥗</span> پیش‌غذا</h3><ul><li>سیب‌زمینی</li><li>سیب‌زمینی ویژه</li><li>سالاد سزار</li><li>فیله سوخاری</li><li>سالاد فصل</li><li>ماست خیار</li><li>ماست چکیده</li><li>زیتون پرورده</li><li>زیتون ساده</li></ul></article>
+        <article class="menu-card" data-category="نوشیدنی گرم"><h3><span>☕</span> نوشیدنی گرم (پایه قهوه)</h3><ul><li>سینگل</li><li>دبل</li><li>لته</li><li>کاپوچینو</li><li>موکا</li><li>ماکیاتو کارامل</li><li>رومانو</li><li>هات چاکلت</li></ul></article>
+        <article class="menu-card" data-category="نوشیدنی سرد"><h3><span>🧊</span> نوشیدنی سرد (پایه قهوه)</h3><ul><li>آیس لته</li><li>آیس آمریکانو</li><li>آیس موکا</li><li>آیس ماکیاتو کارامل</li><li>آیس رومانو</li><li>آفوگاتو</li></ul></article>
+        <article class="menu-card" data-category="شیک"><h3><span>🥤</span> شیک</h3><ul><li>نوتلا</li><li>شکلات</li><li>وانیل</li><li>موزشکلات</li><li>توت فرنگی</li><li>کلاسه قهوه</li></ul></article>
+        <article class="menu-card" data-category="آبمیوه"><h3><span>🍹</span> آبمیوه و نوشیدنی</h3><ul><li>شیرموز</li><li>بلومیکس</li><li>رد میکس</li><li>موهیتو</li><li>بلک موهیتو</li><li>بستنی مخصوص</li><li>لیموناد</li><li>آبجو بدون الکل</li></ul></article>
+        <article class="menu-card" data-category="دمنوش و چای"><h3><span>🫖</span> دمنوش و چای</h3><ul><li>بهار نارنج</li><li>مخصوص</li><li>چای گیلانی</li><li>چای سبز</li><li>چای ماسالا</li><li>چای کرک (هل، زعفران)</li><li>چای ترش</li></ul></article>
+        <article class="menu-card" data-category="دسر"><h3><span>🍰</span> دسر</h3><ul><li>کیک</li><li>کیک بستنی</li><li>موچی</li><li>معجون</li></ul></article>
+      </div>
+      <div class="empty" id="empty">موردی با این عبارت پیدا نشد.</div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container about-wrap">
+      <div class="about-copy">
+        <span class="section-kicker">ABOUT RST / درباره ما</span>
+        <h2>کافه‌ای برای حال خوب</h2>
+        <p>در کافه شیشه‌ای RST تلاش می‌کنیم فضایی دلنشین برای لذت بردن از طعم‌ها و کنار هم بودن فراهم کنیم. از یک فنجان قهوه در شروع روز تا یک دورهمی دلچسب در عصر، خوشحالیم که بخشی از لحظه‌های خوب شما باشیم.</p>
+        <a class="btn btn-outline" href="https://maps.app.goo.gl/34jgDRuNJmGnRsoe6" target="_blank" rel="noopener">ما را روی نقشه پیدا کنید ↗</a>
+      </div>
+      <div class="about-visual"><div class="about-symbol">🌿</div></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-card">
+        <div><span class="section-kicker">با ما در ارتباط باشید</span><h2>منتظر دیدارتان هستیم</h2><p>برای تماس یا پیدا کردن مسیر کافه از گزینه‌های زیر استفاده کنید.</p></div>
+        <div class="contact-actions">
+          <a class="btn btn-gold" href="tel:+9801341569055">☎ تماس با کافه</a>
+          <a class="btn btn-outline" href="https://maps.app.goo.gl/34jgDRuNJmGnRsoe6" target="_blank" rel="noopener">⌖ مسیریابی</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container footer-inner"><span>© کافه شیشه‌ای RST — تمامی حقوق محفوظ است.</span><span>ساخته‌شده با ♥ برای لحظه‌های خوب</span></div></footer>
+
+<script>
+  const tabs = [...document.querySelectorAll('.tab')];
+  const cards = [...document.querySelectorAll('.menu-card')];
+  const search = document.getElementById('search');
+  const empty = document.getElementById('empty');
+  let active = 'all';
+  function filterMenu(){
+    const term = search.value.trim().toLocaleLowerCase('fa');
+    let shown = 0;
+    cards.forEach(card=>{
+      const categoryMatch = active === 'all' || card.dataset.category === active;
+      const textMatch = card.innerText.toLocaleLowerCase('fa').includes(term);
+      const visible = categoryMatch && textMatch;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+  tabs.forEach(tab=>tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    active = tab.dataset.filter;
+    filterMenu();
+  }));
+  search.addEventListener('input',filterMenu);
+</script>
+</body>
+</html>
